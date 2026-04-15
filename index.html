@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May English Board: Name Tag Maker</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; background: #e0f7fa; text-align: center; padding: 20px; }
+        .container { background: white; border-radius: 20px; padding: 20px; max-width: 500px; margin: auto; border: 4px solid #0288d1; }
+        
+        h2 { color: #0288d1; margin-top: 0; }
+        .instruction { font-weight: bold; color: #555; }
+
+        /* Character Selection */
+        .avatar-grid { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .avatar-option { width: 70px; height: 70px; border: 3px solid #ccc; border-radius: 50%; cursor: pointer; transition: 0.2s; }
+        .avatar-option.selected { border-color: #fbc02d; transform: scale(1.1); box-shadow: 0 0 10px #fbc02d; }
+
+        /* Name Tag Preview */
+        #nameTag { 
+            position: relative; width: 100%; height: 250px; 
+            background: linear-gradient(to bottom, #81d4fa, #ffffff); 
+            border: 5px solid #0288d1; border-radius: 15px; overflow: hidden; margin-top: 20px;
+        }
+        #koinobori-bg { position: absolute; top: 10px; right: 10px; width: 100px; opacity: 0.8; }
+        #char-display { position: absolute; bottom: 10px; left: 10px; width: 120px; }
+        #text-overlay { position: absolute; top: 60px; right: 20px; width: 250px; text-align: left; }
+        
+        input { font-size: 1.2rem; padding: 10px; border-radius: 10px; border: 2px solid #ccc; width: 80%; }
+        button { background: #fbc02d; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 10px; cursor: pointer; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎏 My English Name Tag</h2>
+    <p class="instruction">1. Choose a character:</p>
+    
+    <div class="avatar-grid">
+        <img src="jack.png" class="avatar-option" onclick="selectChar('jack.png', this)" alt="Jack">
+        <img src="olivia.png" class="avatar-option" onclick="selectChar('olivia.png', this)" alt="Olivia">
+        <img src="bella.png" class="avatar-option" onclick="selectChar('bella.png', this)" alt="Bella">
+        <img src="kahn.png" class="avatar-option" onclick="selectChar('kahn.png', this)" alt="Kahn">
+    </div>
+
+    <p class="instruction">2. Type your name:</p>
+    <input type="text" id="nameInput" placeholder="What's your name?" oninput="updateName()">
+
+    <div id="nameTag">
+        <img id="koinobori-bg" src="koinobori.png">
+        <img id="char-display" src="jack.png">
+        <div id="text-overlay">
+            <h3 style="margin:0; font-size: 1rem;">Hello!</h3>
+            <h1 id="displayName" style="margin:5px 0; color: #d32f2f;">Your Name</h1>
+            <p style="margin:0; font-size: 0.9rem;">Nice to meet you!</p>
+        </div>
+    </div>
+    
+    <button onclick="window.print()">🖨️ Print My Tag</button>
+</div>
+
+<script>
+    function selectChar(imgSrc, element) {
+        document.getElementById('char-display').src = imgSrc;
+        let options = document.querySelectorAll('.avatar-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function updateName() {
+        let name = document.getElementById('nameInput').value;
+        document.getElementById('displayName').innerText = name || "Your Name";
+    }
+</script>
+
+</body>
+</html>
